@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wickline — A Studio App for Candle Makers</title>
+  <meta name="description" content="Wickline is an app prototype for small-batch candle makers: pour calculator, cure tracking, inventory and orders. Built with Bootstrap 5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container-xxl py-lg-5">
+    <div class="row g-5 align-items-center justify-content-center">
+
+      <!-- Project intro (desktop only) -->
+      <div class="col-lg-5 d-none d-lg-block">
+        <header class="intro">
+          <p class="eyebrow mb-2"><i class="bi bi-fire"></i> Framework Challenge</p>
+          <h1 class="display-5 mb-3">Wickline</h1>
+          <p class="lead">A studio app prototype for small-batch candle makers: plan a pour, track the cure, and know when the wax is running low.</p>
+
+          <div class="prompt-card card border-0 shadow-sm my-4">
+            <div class="card-body">
+              <p class="small text-body-secondary mb-1">Sharpen.design prompt (Product/UX)</p>
+              <p class="fs-5 mb-0"><strong>Design</strong> an app prototype <strong>for</strong> a candle maker <strong>and</strong> try to finish in 45 min.</p>
+            </div>
+          </div>
+
+          <h2 class="h6 text-uppercase text-body-secondary features-title">Bootstrap features in use</h2>
+          <ul class="list-unstyled feature-list">
+            <li><i class="bi bi-palette2"></i> <span>Custom theme through Bootstrap's CSS variables, plus a dark mode with <code>data-bs-theme</code></span></li>
+            <li><i class="bi bi-ui-radios"></i> <span>Pill tab navigation, accordion, modal, offcanvas and toast components</span></li>
+            <li><i class="bi bi-check2-square"></i> <span>Native form validation and input groups on the pour calculator</span></li>
+            <li><i class="bi bi-grid-3x3-gap"></i> <span>Grid, flex and spacing utilities, responsive display classes</span></li>
+          </ul>
+          <p class="small text-body-secondary mt-4 mb-0">Try it: open <em>Pour</em>, set a batch, and log it. On a phone the app fills the screen.</p>
+        </header>
+      </div>
+
+      <!-- App prototype -->
+      <div class="col-lg-auto">
+        <main class="phone mx-auto" aria-label="Wickline app prototype">
+
+          <!-- App bar -->
+          <div class="app-bar d-flex align-items-center justify-content-between px-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="logo-mark" aria-hidden="true"><i class="bi bi-fire"></i></span>
+              <span class="brand">Wickline</span>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+              <button class="btn btn-icon" type="button" id="themeToggle" aria-label="Toggle dark mode">
+                <i class="bi bi-moon-stars"></i>
+              </button>
+              <button class="btn btn-icon position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#alerts" aria-controls="alerts" aria-label="Open alerts">
+                <i class="bi bi-bell"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger alert-count">2</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Screens -->
+          <div class="tab-content app-body" id="screens">
+
+            <!-- HOME -->
+            <section class="tab-pane fade show active p-3" id="home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+              <p class="text-body-secondary small mb-0">Wednesday studio day</p>
+              <h2 class="screen-title">Good morning, Maya</h2>
+
+              <div class="row g-2 my-3 text-center">
+                <div class="col-4">
+                  <div class="stat"><span class="stat-num">3</span><span class="stat-label">Curing</span></div>
+                </div>
+                <div class="col-4">
+                  <div class="stat"><span class="stat-num">48</span><span class="stat-label">Ready</span></div>
+                </div>
+                <div class="col-4">
+                  <div class="stat"><span class="stat-num">5</span><span class="stat-label">Orders</span></div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-baseline">
+                <h3 class="section-title">Next out of cure</h3>
+                <button class="btn btn-link btn-sm p-0" type="button" data-goto="batches">See all</button>
+              </div>
+              <div class="card batch-card mb-3">
+                <div class="card-body d-flex gap-3 align-items-center">
+                  <span class="swatch" style="--swatch: #d9a47a" aria-hidden="true"></span>
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between">
+                      <strong>Smoked Fig</strong><span class="small text-body-secondary">Ready Fri</span>
+                    </div>
+                    <div class="progress mt-2" role="progressbar" aria-label="Smoked Fig cure progress" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100">
+                      <div class="progress-bar" style="width: 86%"></div>
+                    </div>
+                    <span class="small text-body-secondary">Day 12 of 14 &middot; 24 &times; 8 oz tins</span>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="section-title">Running low</h3>
+              <div class="list-group list-group-flush rounded-3 mb-3">
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-droplet-half text-primary me-2"></i>Fig &amp; Cedar fragrance</span>
+                  <span class="badge text-bg-danger">4 oz left</span>
+                </div>
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-slash-lg text-primary me-2"></i>ECO 10 wicks</span>
+                  <span class="badge text-bg-warning">18 left</span>
+                </div>
+              </div>
+
+              <button class="btn btn-primary w-100 py-2" type="button" data-goto="pour">
+                <i class="bi bi-plus-lg me-1"></i> Plan a new pour
+              </button>
+            </section>
+
+            <!-- POUR CALCULATOR -->
+            <section class="tab-pane fade p-3" id="pour" role="tabpanel" aria-labelledby="tab-pour" tabindex="0">
+              <h2 class="screen-title">Plan a pour</h2>
+              <p class="small text-body-secondary">Set the vessel and fragrance load. Wickline works out what to weigh.</p>
+
+              <form id="pourForm" class="needs-validation" novalidate>
+                <div class="mb-3">
+                  <label for="scent" class="form-label">Scent name</label>
+                  <input type="text" class="form-control" id="scent" placeholder="e.g. Blackberry Sage" required>
+                  <div class="invalid-feedback">Give this batch a scent name.</div>
+                </div>
+
+                <div class="row g-2 mb-3">
+                  <div class="col-7">
+                    <label for="wax" class="form-label">Wax</label>
+                    <select class="form-select" id="wax">
+                      <option value="0.86" selected>Soy 464</option>
+                      <option value="0.88">Coconut soy</option>
+                      <option value="0.90">Beeswax blend</option>
+                      <option value="0.87">Paraffin-soy</option>
+                    </select>
+                  </div>
+                  <div class="col-5">
+                    <label for="count" class="form-label">Vessels</label>
+                    <input type="number" class="form-control" id="count" value="12" min="1" max="500" required>
+                    <div class="invalid-feedback">1 to 500.</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <span class="form-label d-block">Vessel size</span>
+                  <div class="btn-group w-100" role="group" aria-label="Vessel size">
+                    <input type="radio" class="btn-check" name="size" id="size4" value="4">
+                    <label class="btn btn-outline-primary" for="size4">4 oz</label>
+                    <input type="radio" class="btn-check" name="size" id="size8" value="8" checked>
+                    <label class="btn btn-outline-primary" for="size8">8 oz</label>
+                    <input type="radio" class="btn-check" name="size" id="size12" value="12">
+                    <label class="btn btn-outline-primary" for="size12">12 oz</label>
+                    <input type="radio" class="btn-check" name="size" id="size16" value="16">
+                    <label class="btn btn-outline-primary" for="size16">16 oz</label>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between">
+                    <label for="load" class="form-label">Fragrance load</label>
+                    <output for="load" id="loadOut" class="fw-bold">8%</output>
+                  </div>
+                  <input type="range" class="form-range" id="load" min="4" max="12" step="0.5" value="8">
+                </div>
+
+                <div class="result card border-0 mb-3">
+                  <div class="card-body">
+                    <div class="row text-center g-0">
+                      <div class="col">
+                        <span class="result-num" id="waxOut">0</span>
+                        <span class="result-label">g wax</span>
+                      </div>
+                      <div class="col border-start border-end">
+                        <span class="result-num" id="foOut">0</span>
+                        <span class="result-label">g fragrance</span>
+                      </div>
+                      <div class="col">
+                        <span class="result-num" id="totalOut">0</span>
+                        <span class="result-label">g total</span>
+                      </div>
+                    </div>
+                    <p class="small text-body-secondary text-center mt-2 mb-0">Add fragrance at 185&deg;F, pour at 135&deg;F.</p>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary w-100 py-2" type="submit">
+                  <i class="bi bi-journal-plus me-1"></i> Log this batch
+                </button>
+              </form>
+            </section>
+
+            <!-- BATCHES -->
+            <section class="tab-pane fade p-3" id="batches" role="tabpanel" aria-labelledby="tab-batches" tabindex="0">
+              <h2 class="screen-title">Batches</h2>
+              <p class="small text-body-secondary">Soy needs about two weeks to cure for a full hot throw.</p>
+
+              <div class="accordion" id="batchList">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#b1" aria-expanded="true" aria-controls="b1">
+                      <span class="swatch swatch-sm me-2" style="--swatch: #d9a47a" aria-hidden="true"></span>
+                      Smoked Fig <span class="badge text-bg-light ms-auto me-2">Day 12</span>
+                    </button>
+                  </h3>
+                  <div id="b1" class="accordion-collapse collapse show" data-bs-parent="#batchList">
+                    <div class="accordion-body small">
+                      <dl class="row mb-2">
+                        <dt class="col-5">Poured</dt><dd class="col-7">Nov 20</dd>
+                        <dt class="col-5">Vessels</dt><dd class="col-7">24 &times; 8 oz tins</dd>
+                        <dt class="col-5">Load</dt><dd class="col-7">9% Fig &amp; Cedar</dd>
+                        <dt class="col-5">Wick</dt><dd class="col-7">ECO 10</dd>
+                      </dl>
+                      <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#burnTest">Record burn test</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#b2" aria-expanded="false" aria-controls="b2">
+                      <span class="swatch swatch-sm me-2" style="--swatch: #a8b88a" aria-hidden="true"></span>
+                      Blackberry Sage <span class="badge text-bg-light ms-auto me-2">Day 6</span>
+                    </button>
+                  </h3>
+                  <div id="b2" class="accordion-collapse collapse" data-bs-parent="#batchList">
+                    <div class="accordion-body small">
+                      <dl class="row mb-2">
+                        <dt class="col-5">Poured</dt><dd class="col-7">Nov 26</dd>
+                        <dt class="col-5">Vessels</dt><dd class="col-7">12 &times; 12 oz jars</dd>
+                        <dt class="col-5">Load</dt><dd class="col-7">8%</dd>
+                        <dt class="col-5">Wick</dt><dd class="col-7">CD 12</dd>
+                      </dl>
+                      <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#burnTest">Record burn test</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#b3" aria-expanded="false" aria-controls="b3">
+                      <span class="swatch swatch-sm me-2" style="--swatch: #e8d5b5" aria-hidden="true"></span>
+                      Vanilla Tobacco <span class="badge text-bg-light ms-auto me-2">Day 2</span>
+                    </button>
+                  </h3>
+                  <div id="b3" class="accordion-collapse collapse" data-bs-parent="#batchList">
+                    <div class="accordion-body small">
+                      <dl class="row mb-2">
+                        <dt class="col-5">Poured</dt><dd class="col-7">Nov 30</dd>
+                        <dt class="col-5">Vessels</dt><dd class="col-7">30 &times; 4 oz tins</dd>
+                        <dt class="col-5">Load</dt><dd class="col-7">10%</dd>
+                        <dt class="col-5">Wick</dt><dd class="col-7">ECO 6</dd>
+                      </dl>
+                      <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#burnTest">Record burn test</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- INVENTORY -->
+            <section class="tab-pane fade p-3" id="stock" role="tabpanel" aria-labelledby="tab-stock" tabindex="0">
+              <h2 class="screen-title">Supplies</h2>
+
+              <div class="input-group mb-3">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="search" class="form-control" id="stockSearch" placeholder="Search supplies" aria-label="Search supplies">
+              </div>
+
+              <ul class="list-unstyled stock-list" id="stockList">
+                <li class="stock-item" data-name="soy 464 wax">
+                  <div class="d-flex justify-content-between"><span>Soy 464 wax</span><span class="small text-body-secondary">32 of 50 lb</span></div>
+                  <div class="progress progress-thin" role="progressbar" aria-label="Soy 464 wax stock" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width: 64%"></div></div>
+                </li>
+                <li class="stock-item" data-name="fig cedar fragrance oil">
+                  <div class="d-flex justify-content-between"><span>Fig &amp; Cedar oil</span><span class="small text-danger">4 of 32 oz</span></div>
+                  <div class="progress progress-thin" role="progressbar" aria-label="Fig and Cedar oil stock" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-danger" style="width: 12%"></div></div>
+                </li>
+                <li class="stock-item" data-name="blackberry sage fragrance oil">
+                  <div class="d-flex justify-content-between"><span>Blackberry Sage oil</span><span class="small text-body-secondary">20 of 32 oz</span></div>
+                  <div class="progress progress-thin" role="progressbar" aria-label="Blackberry Sage oil stock" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width: 62%"></div></div>
+                </li>
+                <li class="stock-item" data-name="eco 10 wicks">
+                  <div class="d-flex justify-content-between"><span>ECO 10 wicks</span><span class="small text-warning-emphasis">18 of 100</span></div>
+                  <div class="progress progress-thin" role="progressbar" aria-label="ECO 10 wick stock" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-warning" style="width: 18%"></div></div>
+                </li>
+                <li class="stock-item" data-name="8 oz amber tins vessels">
+                  <div class="d-flex justify-content-between"><span>8 oz amber tins</span><span class="small text-body-secondary">96 of 144</span></div>
+                  <div class="progress progress-thin" role="progressbar" aria-label="8 oz tin stock" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width: 67%"></div></div>
+                </li>
+                <li class="stock-item" data-name="warning labels">
+                  <div class="d-flex justify-content-between"><span>Warning labels</span><span class="small text-body-secondary">410 of 500</span></div>
+                  <div class="progress progress-thin" role="progressbar" aria-label="Warning label stock" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width: 82%"></div></div>
+                </li>
+              </ul>
+              <p class="small text-body-secondary d-none" id="noStock">No supplies match that search.</p>
+            </section>
+
+            <!-- ORDERS -->
+            <section class="tab-pane fade p-3" id="orders" role="tabpanel" aria-labelledby="tab-orders" tabindex="0">
+              <h2 class="screen-title">Orders</h2>
+              <div class="list-group">
+                <div class="list-group-item py-3">
+                  <div class="d-flex justify-content-between"><strong>Juniper &amp; Co. (wholesale)</strong><span class="badge text-bg-warning">Waiting on cure</span></div>
+                  <span class="small text-body-secondary">24 &times; Smoked Fig &middot; due Dec 8</span>
+                </div>
+                <div class="list-group-item py-3">
+                  <div class="d-flex justify-content-between"><strong>Priya R.</strong><span class="badge text-bg-success">Ready to ship</span></div>
+                  <span class="small text-body-secondary">2 &times; Vanilla Tobacco, 1 &times; Blackberry Sage</span>
+                </div>
+                <div class="list-group-item py-3">
+                  <div class="d-flex justify-content-between"><strong>Holiday market</strong><span class="badge text-bg-secondary">Planning</span></div>
+                  <span class="small text-body-secondary">60 assorted &middot; Dec 14</span>
+                </div>
+                <div class="list-group-item py-3">
+                  <div class="d-flex justify-content-between"><strong>Sam T.</strong><span class="badge text-bg-success">Ready to ship</span></div>
+                  <span class="small text-body-secondary">1 &times; Smoked Fig gift set</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Bottom tab bar -->
+          <nav class="tab-bar" aria-label="App sections">
+            <ul class="nav nav-pills nav-justified" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-home" data-bs-toggle="pill" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true"><i class="bi bi-house-door"></i><span>Home</span></button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-pour" data-bs-toggle="pill" data-bs-target="#pour" type="button" role="tab" aria-controls="pour" aria-selected="false"><i class="bi bi-cup-hot"></i><span>Pour</span></button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-batches" data-bs-toggle="pill" data-bs-target="#batches" type="button" role="tab" aria-controls="batches" aria-selected="false"><i class="bi bi-hourglass-split"></i><span>Batches</span></button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-stock" data-bs-toggle="pill" data-bs-target="#stock" type="button" role="tab" aria-controls="stock" aria-selected="false"><i class="bi bi-box-seam"></i><span>Supplies</span></button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-orders" data-bs-toggle="pill" data-bs-target="#orders" type="button" role="tab" aria-controls="orders" aria-selected="false"><i class="bi bi-bag"></i><span>Orders</span></button>
+              </li>
+            </ul>
+          </nav>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerts offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" role="dialog" id="alerts" aria-labelledby="alertsLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="alertsLabel">Alerts</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="alert alert-danger d-flex gap-2" role="alert">
+        <i class="bi bi-exclamation-triangle"></i>
+        <div><strong>Fig &amp; Cedar is almost out.</strong> 4 oz covers about one 8-tin batch.</div>
+      </div>
+      <div class="alert alert-warning d-flex gap-2" role="alert">
+        <i class="bi bi-hourglass-bottom"></i>
+        <div><strong>Juniper &amp; Co. is due Dec 8.</strong> Smoked Fig finishes curing Friday.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Burn test modal -->
+  <div class="modal fade" id="burnTest" tabindex="-1" role="dialog" aria-labelledby="burnTestLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="burnTestLabel">Burn test</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label for="pool" class="form-label">Melt pool after 3 hours</label>
+          <select class="form-select mb-3" id="pool">
+            <option>Full melt pool, edge to edge</option>
+            <option>Tunneling</option>
+            <option>Too hot, flame over 1 inch</option>
+          </select>
+          <label class="form-label" for="throw">Scent throw (1&ndash;5)</label>
+          <input type="range" class="form-range" id="throw" min="1" max="5" value="4">
+          <label for="notes" class="form-label">Notes</label>
+          <textarea class="form-control" id="notes" rows="2" placeholder="Soot, mushrooming, wick drift..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="saveBurn">Save result</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <i class="bi bi-fire text-primary me-2"></i>
+        <strong class="me-auto">Wickline</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body" id="toastMsg">Saved.</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
